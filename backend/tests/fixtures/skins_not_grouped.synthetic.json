@@ -1,0 +1,20 @@
+[
+  {"id": "skin-SYNTHETIC_1_0", "name": "SYNTHETIC Weapon | Test Pattern (Factory New)",
+   "weapon": {"id": "w1", "name": "SYNTHETIC Weapon"}, "category": {"id": "c1", "name": "Pistols"},
+   "pattern": {"id": "p1", "name": "Test Pattern"}, "min_float": 0.06, "max_float": 0.8,
+   "wear": {"id": "wear_fn", "name": "Factory New"}, "stattrak": false, "souvenir": false,
+   "rarity": {"id": "r1", "name": "Mil-Spec Grade", "color": "#4b69ff"}, "paint_index": "17",
+   "image": "https://example.invalid/synthetic.png"},
+  {"id": "skin-SYNTHETIC_1_1", "name": "SYNTHETIC Weapon | Test Pattern (Minimal Wear)",
+   "weapon": {"id": "w1", "name": "SYNTHETIC Weapon"}, "category": {"id": "c1", "name": "Pistols"},
+   "pattern": {"id": "p1", "name": "Test Pattern"}, "min_float": 0.06, "max_float": 0.8,
+   "wear": {"id": "wear_mw", "name": "Minimal Wear"}, "stattrak": true, "souvenir": false,
+   "rarity": {"id": "r1", "name": "Mil-Spec Grade", "color": "#4b69ff"}, "paint_index": "17",
+   "image": null},
+  {"id": "skin-SYNTHETIC_2_0", "name": "SYNTHETIC Knife | Null Test",
+   "weapon": null, "category": null, "pattern": null, "wear": null,
+   "min_float": null, "max_float": null, "rarity": null, "paint_index": null, "image": null},
+  {"id": "", "name": "No id record"},
+  {"name": "Missing id"},
+  {"id": "skin-SYNTHETIC_3_0", "name": "SYNTHETIC Bad Range", "min_float": 0.9, "max_float": 0.1}
+]

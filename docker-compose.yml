@@ -1,0 +1,60 @@
+# Local development stack. Run: docker compose up --build
+# Secrets come from .env (copy from .env.example). Do not commit .env.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-abudrop}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-abudrop_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-abudrop}
+    ports: ["5433:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U abudrop"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-abudrop}:${POSTGRES_PASSWORD:-abudrop_dev_password}@db:5432/${POSTGRES_DB:-abudrop}
+      REDIS_URL: redis://redis:6379/0
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+
+  bot:
+    build:
+      context: .
+      dockerfile: bot/Dockerfile
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-abudrop}:${POSTGRES_PASSWORD:-abudrop_dev_password}@db:5432/${POSTGRES_DB:-abudrop}
+      REDIS_URL: redis://redis:6379/0
+    profiles: ["bot"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    profiles: ["cloudflare"]
+    depends_on: [frontend]
+    command: tunnel --no-autoupdate --url http://frontend:80
+
+volumes:
+  pgdata:

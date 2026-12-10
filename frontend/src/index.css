@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  @apply bg-bg text-white antialiased overflow-x-hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(139,92,246,0.12) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .animate-spin-slow, .animate-pulse {
+    animation: none !important;
+  }
+}
+
+@layer components {
+  .select {
+    @apply rounded-xl border border-white/10 bg-card px-3 py-2.5 text-sm outline-none transition focus:border-purple;
+  }
+  .btn-page {
+    @apply rounded-xl border border-white/10 bg-card px-3.5 py-2 text-sm transition hover:border-purple/40 disabled:opacity-40;
+  }
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-bg px-3 py-2.5 text-sm outline-none transition focus:border-purple;
+  }
+  .btn-primary {
+    @apply w-full rounded-xl bg-gradient-to-r from-purple to-indigo py-2.5 text-sm font-semibold shadow-glow-sm transition active:scale-[0.98] disabled:opacity-40;
+  }
+  .y2k-card {
+    @apply rounded-2xl border border-white/10 bg-card/90 backdrop-blur-sm;
+  }
+  .chrome-text {
+    @apply bg-gradient-to-b from-white via-slate-200 to-slate-400 bg-clip-text text-transparent;
+  }
+}
